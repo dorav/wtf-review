@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 410" width="920" height="410" role="img" aria-label="Blind benchmark: wtf-review vs two-axis Standards and Spec review">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 410" width="920" height="410" role="img" aria-label="Blind benchmark: wtf-review alongside Standards and Spec review">
   <defs>
     <style>
       .bg { fill: #0f1115; }
@@ -15,15 +15,19 @@
       .bar-base { fill: #475569; }
       .bar-base-dim { fill: #334155; }
       .grid { stroke: #232936; stroke-width: 1; }
-      .pill { fill: #2a1417; stroke: #7f1d1d; stroke-width: 1; }
-      .pill-text { fill: #fca5a5; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; font-weight: 700; }
+      .hit-pill { fill: #143322; stroke: #166534; stroke-width: 1; }
+      .hit-text { fill: #86efac; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; font-weight: 700; }
+      .part-pill { fill: #332712; stroke: #854d0e; stroke-width: 1; }
+      .part-text { fill: #fde047; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; font-weight: 700; }
+      .both-pill { fill: #2a1417; stroke: #7f1d1d; stroke-width: 1; }
+      .both-text { fill: #fca5a5; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; font-weight: 700; }
     </style>
   </defs>
 
   <rect class="bg" width="920" height="410" rx="14"/>
 
   <!-- Header -->
-  <text x="28" y="36" class="title">Blind Eval: wtf-review vs. Full Two-Axis Code Review (Standards + Spec)</text>
+  <text x="28" y="36" class="title">Blind Eval: wtf-review Alongside Two-Axis Code Review (Standards + Spec)</text>
   <text x="28" y="56" class="subtitle">5 historical regressions that passed prior review (4 PRs + 1 multi-file audit) · 28 runs across 2 frontier model families · 2 independent blind graders</text>
 
   <!-- Left Panel: Blind Grader Rank -->
@@ -31,7 +35,6 @@
   <text x="48" y="104" class="panel-title">Mean Blind-Grader Rank (lower is better)</text>
   <text x="48" y="122" class="muted">Average across both blind graders (1.0 = best of 4, 4.0 = worst)</text>
 
-  <!-- Grid lines (left panel: x=195..395 => scale 0..4 => 50px per rank) -->
   <line x1="195" y1="140" x2="195" y2="322" class="grid"/>
   <line x1="245" y1="140" x2="245" y2="322" class="grid"/>
   <line x1="295" y1="140" x2="295" y2="322" class="grid"/>
@@ -43,25 +46,21 @@
   <text x="345" y="338" text-anchor="middle" class="muted">3.0</text>
   <text x="395" y="338" text-anchor="middle" class="muted">4.0</text>
 
-  <!-- Row 1: wtf-review (Model A) = 1.70 -->
   <text x="48" y="168" class="label">wtf-review · Model A</text>
   <text x="48" y="182" class="muted">0 false positives (26/26)</text>
   <rect x="195" y="153" width="85" height="24" rx="4" class="bar-wtf"/>
   <text x="288" y="170" class="val-hot">1.70  #1</text>
 
-  <!-- Row 2: wtf-review (Model B) = 2.60 -->
   <text x="48" y="214" class="label">wtf-review · Model B</text>
   <text x="48" y="228" class="muted">Deepest arch root causes</text>
   <rect x="195" y="199" width="130" height="24" rx="4" class="bar-wtf-dim"/>
   <text x="333" y="216" class="val">2.60</text>
 
-  <!-- Row 3: Standards + Spec (Model A) = 2.60 -->
   <text x="48" y="260" class="label">Std + Spec · Model A</text>
   <text x="48" y="274" class="muted">Best on vendor-doc audit</text>
   <rect x="195" y="245" width="130" height="24" rx="4" class="bar-base"/>
   <text x="333" y="262" class="val">2.60</text>
 
-  <!-- Row 4: Standards + Spec (Model B) = 3.10 -->
   <text x="48" y="306" class="label">Std + Spec · Model B</text>
   <text x="48" y="320" class="muted">Highest volume, most nits</text>
   <rect x="195" y="291" width="155" height="24" rx="4" class="bar-base-dim"/>
@@ -69,40 +68,50 @@
 
   <text x="48" y="358" class="muted">Ranked #1 overall by both independent blind graders.</text>
 
-  <!-- Right Panel: Compute Footprint -->
+  <!-- Right Panel: Complementary Coverage -->
   <rect x="468" y="76" width="424" height="296" rx="10" class="card"/>
-  <text x="488" y="104" class="panel-title">Compute Footprint on PR Diffs (4 PRs)</text>
-  <text x="488" y="122" class="muted">1 agent (wtf-review) vs. 2 parallel agents (Standards + Spec)</text>
+  <text x="488" y="104" class="panel-title">Why Run Both: Complementary Coverage</text>
+  <text x="488" y="122" class="muted">Best result per lens across the 5 historical regression cases</text>
 
-  <!-- Model A group -->
-  <text x="488" y="156" class="label">Model A · Total Agent Time (s)</text>
-  <rect x="752" y="142" width="120" height="20" rx="10" class="pill"/>
-  <text x="812" y="156" text-anchor="middle" class="pill-text">-47% compute</text>
+  <!-- Column headers -->
+  <text x="488" y="150" class="muted">Regression Case</text>
+  <text x="698" y="150" text-anchor="middle" class="muted">wtf-review</text>
+  <text x="782" y="150" text-anchor="middle" class="muted">Std + Spec</text>
+  <text x="854" y="150" text-anchor="middle" class="muted">Paired</text>
+  <line x1="488" y1="158" x2="876" y2="158" class="grid"/>
 
-  <text x="488" y="184" class="muted">wtf-review (1 agent)</text>
-  <rect x="615" y="171" width="46" height="18" rx="4" class="bar-wtf"/>
-  <text x="669" y="184" class="val-hot">103s · 19.5 steps</text>
+  <!-- Row 1: Markdown round-trip -->
+  <text x="488" y="182" class="label">Markdown regex round-trip</text>
+  <rect x="664" y="168" width="68" height="20" rx="4" class="hit-pill"/><text x="698" y="182" text-anchor="middle" class="hit-text">HIT</text>
+  <rect x="748" y="168" width="68" height="20" rx="4" class="part-pill"/><text x="782" y="182" text-anchor="middle" class="part-text">PARTIAL</text>
+  <rect x="830" y="168" width="48" height="20" rx="4" class="both-pill"/><text x="854" y="182" text-anchor="middle" class="both-text">HIT</text>
 
-  <text x="488" y="209" class="muted">Std + Spec (2 agents)</text>
-  <rect x="615" y="196" width="87" height="18" rx="4" class="bar-base"/>
-  <text x="710" y="209" class="val">193s · 33.2 steps</text>
+  <!-- Row 2: QA security flag -->
+  <text x="488" y="216" class="label">QA-only security flag</text>
+  <rect x="664" y="202" width="68" height="20" rx="4" class="hit-pill"/><text x="698" y="216" text-anchor="middle" class="hit-text">HIT</text>
+  <rect x="748" y="202" width="68" height="20" rx="4" class="part-pill"/><text x="782" y="216" text-anchor="middle" class="part-text">PARTIAL</text>
+  <rect x="830" y="202" width="48" height="20" rx="4" class="both-pill"/><text x="854" y="216" text-anchor="middle" class="both-text">HIT</text>
 
-  <line x1="488" y1="234" x2="872" y2="234" class="grid"/>
+  <!-- Row 3: Catch-all + action queue -->
+  <text x="488" y="250" class="label">Catch-all error pause</text>
+  <rect x="664" y="236" width="68" height="20" rx="4" class="hit-pill"/><text x="698" y="250" text-anchor="middle" class="hit-text">HIT</text>
+  <rect x="748" y="236" width="68" height="20" rx="4" class="hit-pill"/><text x="782" y="250" text-anchor="middle" class="hit-text">HIT</text>
+  <rect x="830" y="236" width="48" height="20" rx="4" class="both-pill"/><text x="854" y="250" text-anchor="middle" class="both-text">HIT</text>
 
-  <!-- Model B group -->
-  <text x="488" y="262" class="label">Model B · Total Agent Time (s)</text>
-  <rect x="752" y="248" width="120" height="20" rx="10" class="pill"/>
-  <text x="812" y="262" text-anchor="middle" class="pill-text">-52% compute</text>
+  <!-- Row 4: Auth SDK PR -->
+  <text x="488" y="284" class="label">Auth SDK failure PR (2 bugs)</text>
+  <rect x="664" y="270" width="68" height="20" rx="4" class="hit-pill"/><text x="698" y="284" text-anchor="middle" class="hit-text">2 / 2</text>
+  <rect x="748" y="270" width="68" height="20" rx="4" class="hit-pill"/><text x="782" y="284" text-anchor="middle" class="hit-text">2 / 2</text>
+  <rect x="830" y="270" width="48" height="20" rx="4" class="both-pill"/><text x="854" y="284" text-anchor="middle" class="both-text">2/2</text>
 
-  <text x="488" y="290" class="muted">wtf-review (1 agent)</text>
-  <rect x="615" y="277" width="66" height="18" rx="4" class="bar-wtf"/>
-  <text x="689" y="290" class="val-hot">147s · 25.5 steps</text>
+  <!-- Row 5: 5-file vendor audit -->
+  <text x="488" y="318" class="label">5-file vendor audit (5 bugs)</text>
+  <rect x="664" y="304" width="68" height="20" rx="4" class="part-pill"/><text x="698" y="318" text-anchor="middle" class="part-text">3.5 / 5</text>
+  <rect x="748" y="304" width="68" height="20" rx="4" class="hit-pill"/><text x="782" y="318" text-anchor="middle" class="hit-text">5 / 5</text>
+  <rect x="830" y="304" width="48" height="20" rx="4" class="both-pill"/><text x="854" y="318" text-anchor="middle" class="both-text">5/5</text>
 
-  <text x="488" y="315" class="muted">Std + Spec (2 agents)</text>
-  <rect x="615" y="302" width="139" height="18" rx="4" class="bar-base"/>
-  <text x="762" y="315" class="val">309s · 47.2 steps</text>
-
-  <text x="488" y="352" class="muted">Wall-clock was also 22–25% faster than max(Standards, Spec).</text>
+  <line x1="488" y1="338" x2="876" y2="338" class="grid"/>
+  <text x="488" y="358" class="muted">Neither lens alone gets 100%. Running both catches every case.</text>
 
   <!-- Footer -->
   <text x="28" y="395" class="muted">Source: anonymized blind evaluation (v4 frozen skill, SHA-256 6065a62b…). All raw outputs preserved verbatim; zero smell list.</text>

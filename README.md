@@ -11,12 +11,11 @@
 <p align="center">
   <img src="https://img.shields.io/badge/skill-43%20lines-ef4444?style=flat-square" alt="43 lines">
   <img src="https://img.shields.io/badge/smell%20list-zero-111111?style=flat-square" alt="Zero smell list">
-  <img src="https://img.shields.io/badge/compute-~50%25%20vs%20Std%2BSpec-111111?style=flat-square" alt="Half the compute">
   <img src="https://img.shields.io/badge/license-Unlicense-111111?style=flat-square" alt="Unlicense">
 </p>
 
 <p align="center">
-  <img src="assets/hero.jpg" width="880" alt="wtf-review: Your agent turned a 30-line fix into a 1,200-line PR. 43 lines, zero smell list, half the compute.">
+  <img src="assets/hero.jpg" width="880" alt="wtf-review: Your agent turned a 30-line fix into a 1,200-line PR. 43 lines, zero smell list, predict blind.">
 </p>
 
 ---
@@ -121,14 +120,14 @@ We tested the frozen skill against a full two-axis **Standards + Spec** code rev
 - **Grading:** All raw outputs were saved verbatim, shuffled, anonymized, and graded blind against the actual code by **two independent graders** (one from each model family).
 
 <p align="center">
-  <img src="assets/benchmark.svg" width="880" alt="Blind benchmark results: wtf-review ranked #1 overall by both blind graders at roughly half the compute of Standards + Spec.">
+  <img src="assets/benchmark.svg" width="880" alt="Blind benchmark results: wtf-review ranked #1 overall by both blind graders and catches premise defects that Standards + Spec misses.">
 </p>
 
 ### What the data actually showed
 
 - **Ranked #1 overall by both blind graders** (mean rank **1.70** vs **2.60–3.10** for Standards + Spec), with **0 false positives** across 26 actionable findings on the top-performing model.
-- **~Half the compute and steps** on PR diffs (1 agent vs 2 parallel agents: **48–53%** total agent time, **54–59%** steps, and **22–25%** faster wall-clock).
-- **Zero-noise sanity check on clean diffs:** On clean control PRs, `wtf-review` returned `0 needing action` where Standards reviews still generated 2–3 nit findings.
+- **Caught the premise mistakes that checklist reviews only patched:** on the Markdown round-trip and QA security-flag regressions, both Standards + Spec runs only reached partial credit (suggesting fixes inside the flawed design), while both `wtf-review` runs hit the root cause directly.
+- **Zero-noise sanity check on clean diffs:** on clean control PRs, `wtf-review` returned `0 needing action` where Standards reviews still generated 2–3 nit findings.
 
 ### Run it alongside other review skills (what it does NOT replace)
 
