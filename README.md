@@ -1,15 +1,13 @@
 <p align="center">
-  <img src="assets/logo.jpg" width="200" alt="wtf-review mascot">
+  <img src="assets/comic.jpg" width="760" alt="The only valid measurement of AI code quality: WTFs/token">
+  <br>
+  <sub>After <a href="https://www.osnews.com/story/19266/wtfsm/">Thom Holwerda's 2008 OSNews comic</a>.</sub>
 </p>
 
 <h1 align="center">wtf-review</h1>
 
 <p align="center">
   <em>Your agent turned a 30-line fix into a 1,200-line PR. The tests pass. The linter is green. You open the diff and say: <strong>WTF is this?</strong></em>
-</p>
-
-<p align="center">
-  <img src="assets/hero.jpg" width="840" alt="wtf-review: Your agent turned a 30-line fix into a 1,200-line PR.">
 </p>
 
 ---
@@ -21,9 +19,7 @@ Other review skills catch real defects, but they also tend to push PRs toward bl
 No smell list. Just 42 lines: [`skills/wtf-review/SKILL.md`](skills/wtf-review/SKILL.md).
 
 <p align="center">
-  <img src="assets/comic.jpg" width="660" alt="The only valid measurement of AI code quality: WTFs/token">
-  <br>
-  <sub>After <a href="https://www.osnews.com/story/19266/wtfsm/">Thom Holwerda's 2008 OSNews comic</a>.</sub>
+  <img src="assets/hero.jpg" width="840" alt="wtf-review: Your agent turned a 30-line fix into a 1,200-line PR.">
 </p>
 
 ---
