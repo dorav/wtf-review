@@ -1,0 +1,9 @@
+{
+  "name": "wtf-review",
+  "version": "1.0.0",
+  "description": "Design and premise sanity check for diffs and codebases. Measures code quality in WTFs per minute, predicts blind before reading the diff, and challenges whether the machinery should exist at all.",
+  "author": {
+    "name": "dorav",
+    "url": "https://github.com/dorav"
+  }
+}

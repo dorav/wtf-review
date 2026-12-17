@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "wtf-review",
+  "description": "Catch AI slop, ballooned PRs, and galaxy-brained workarounds before you waste an hour polishing code that shouldn't exist.",
+  "owner": {
+    "name": "dorav",
+    "url": "https://github.com/dorav"
+  },
+  "plugins": [
+    {
+      "name": "wtf-review",
+      "description": "A 43-line design and premise sanity check for AI-written diffs and codebases. Zero smell list. Predicts blind, zooms out, and challenges the premise.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}
