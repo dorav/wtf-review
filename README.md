@@ -14,12 +14,7 @@
 
 You give a coding agent a small bug fix. It comes back with 14 changed files, a configurable framework, 47 passing tests, and an approval from your standards reviewer: *"Looks good! Rename `foo` on line 312 and add a null check to the regex Markdown parser."*
 
-Other review skills catch real defects, but they also push PRs toward bloat by polishing code inside a flawed design. `wtf-review` does not replace them. It is the counterweight that runs before them:
-
-1. Run `wtf-review` first to settle the design and cut unnecessary machinery.
-2. Write any accepted trade-offs into the ticket or PR so later reviewers do not re-flag them as bugs.
-3. Run bug-focused and standards reviewers on the settled design.
-4. Re-run `wtf-review` only if fixes make the diff grow.
+Other review skills catch real defects, but they also push PRs toward bloat by polishing code inside a flawed design. `wtf-review` does not replace them. Use it alongside them as the counterweight. It reads only the stated goal first, predicts how small and boring the fix should be, and asks why the extra machinery exists at all.
 
 No smell list. Static and read-only. Just 44 lines: [`skills/wtf-review/SKILL.md`](skills/wtf-review/SKILL.md).
 
@@ -54,7 +49,7 @@ The examples below are anonymized from real PRs tested on Claude Opus and OpenAI
 | **1,000-line test-database isolation PR** (250-line advisory-lease cleanup + false ticket premise) | **OpenAI Codex:** reported `"Lean: -6 lines possible."` Patched the base36 PID encoder and asked for a schema-isolation fallback.<br>**Claude Opus:** `"Lean: -200 lines possible"` and spread the unexamined scope drift into another verify command instead of questioning the ticket. | **Claude Opus:** *"Stale-database cleanup is far heavier than its risk calls for."* Caught that the ticket's own premise was false in the repo and recommended updating the ticket.<br>**OpenAI Codex:** *"Simplify the stale-database cleanup protocol"* and *"Stop encoding a process registry into database names."* |
 | **Justified 8-line row lock** (+68 lines with a concurrency race test) | **Claude Opus:** `"Looks good. Ship."`<br>**OpenAI Codex:** 2 `Must fix` edge-case races outside the change plus a second lock test. | **Claude Opus and OpenAI Codex:** `0 needing action`. Kept both the row lock and the custom race test with explicit reasons. |
 
-Use `wtf-review` first to keep the design small, then let a bug-first reviewer like `ponytail-review` hunt edge cases inside it.
+`wtf-review` and a bug-first reviewer like `ponytail-review` cover different ground. One keeps the design small. The other hunts edge cases inside it.
 
 ---
 
