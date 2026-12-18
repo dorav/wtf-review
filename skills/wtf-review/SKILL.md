@@ -32,13 +32,14 @@ For each WTF, determine:
 
 Group symptoms that share a root cause into one WTF. Classify each WTF as:
 
-- **Action:** fix the root cause, simplify, or challenge the requirement / accept a trade-off / defer.
+- **Action:** simplify, delete, or fix the root cause within the current goal.
+- **Reconsider:** the change pays a real cost for something the goal may not need. Word it as a question for whoever owns the requirement, not a design question the implementer can settle alone: "[What the change guarantees] costs [concrete cost]. Is that what you meant by [requirement], or is [smaller design], which gives up [what], acceptable?" The owner should get that answer before patching local details.
 - **Keep:** the smallest design loses something the goal cannot give up. Name it. Never use Keep for a defect. Note if the rationale is missing at the site.
 
 ## 4. Report
 
 1. **Score:** `N WTFs (M needing action) in L lines read`. For an audit, list per file, densest first. Zero WTFs needing action is a valid result when the design is proportionate.
 2. **Prediction vs. actual:** 2 to 3 sentences stating your Step 1 expectation (expected size, shape, and reuse) against what was actually built. Every gap named here must appear below as a finding or a Keep.
-3. **Findings** (biggest design or premise gap first): expected vs actual, root cause / premise, concrete cost, and the smallest design and what it gives up, worded to paste into the ticket or PR.
+3. **Findings** (biggest design or premise gap first): label each `Action` or `Reconsider`. Give expected vs actual, root cause / premise, concrete cost, and the smallest design and what it gives up, worded to paste into the ticket or PR. For any `Reconsider`, state the trade-off question clearly so the owner pauses to confirm with whoever owns the requirement before patching local details.
 4. **Keeps** (if any): one line each naming what the smallest design loses, plus whether a comment is needed at the site.
 5. **Defects** (if any): one line each, no fix design. Mark any that predate the change or that a finding above would remove.
