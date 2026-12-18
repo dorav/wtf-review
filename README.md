@@ -14,7 +14,7 @@
 
 You give a coding agent a small bug fix. It comes back with 14 changed files, a configurable framework, 47 passing tests, and an approval from your standards reviewer: *"Looks good! Rename `foo` on line 312 and add a null check to the regex Markdown parser."*
 
-Other review skills catch real defects, but they also push PRs toward bloat by polishing code inside a flawed design. `wtf-review` does not replace them. Use it alongside them as the counterweight. It reads only the stated goal first, predicts how small and boring the fix should be, and asks why the extra machinery exists at all.
+Other review skills catch real defects, but in practice they often push PRs toward bloat by polishing code inside a flawed design. `wtf-review` does not replace them. Use it alongside them as the counterweight. It reads only the stated goal first, predicts how small and boring the fix should be, and asks why the extra machinery exists at all.
 
 No smell list. Static and read-only. Just 44 lines: [`skills/wtf-review/SKILL.md`](skills/wtf-review/SKILL.md).
 
@@ -36,7 +36,7 @@ No smell list. Static and read-only. Just 44 lines: [`skills/wtf-review/SKILL.md
 
 ## Compared with `ponytail-review`
 
-[`ponytail-review`](https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail-review/SKILL.md) also aims for lean code and catches real bugs. Because it reads the diff first and puts *Lean* last on a six-item checklist, it tends to patch bugs inside bloated designs instead of deleting them. `wtf-review` predicts the smallest fix from the ticket before opening the diff, asks what a simpler design gives up, and parks bugs in a one-line `Defects` list with no fix design.
+[`ponytail-review`](https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail-review/SKILL.md) also aims for lean code and catches real bugs. In our experience, because it reads the diff first and puts *Lean* last on a six-item checklist, it patched bugs inside bloated designs instead of deleting them. `wtf-review` predicts the smallest fix from the ticket before opening the diff, asks what a simpler design gives up, and parks bugs in a one-line `Defects` list with no fix design.
 
 Tested on the same anonymized PRs with **Opus 5.5 (high)** and **GPT-6.3 Astra (high)**:
 
