@@ -21,7 +21,7 @@ Other review skills catch real defects, but they also push PRs toward bloat by p
 3. Run bug-focused and standards reviewers on the settled design.
 4. Re-run `wtf-review` only if fixes make the diff grow.
 
-No smell list. Static and read-only. Just 43 lines: [`skills/wtf-review/SKILL.md`](skills/wtf-review/SKILL.md).
+No smell list. Static and read-only. Just 44 lines: [`skills/wtf-review/SKILL.md`](skills/wtf-review/SKILL.md).
 
 <p align="center">
   <img src="assets/hero.jpg" width="840" alt="wtf-review: Your agent turned a 30-line fix into a 1,200-line PR.">
