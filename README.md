@@ -51,17 +51,16 @@ Tested on the same anonymized PRs with **Opus 5.5 (high)** and **Astra 6.3 (high
 
 ### How the parent thread reacted to the findings
 
-We also tested how the parent coding thread acted on **Astra 6.3 (high)** reviews from each skill across four PRs where the ticket quietly implied a costly requirement, using **Sol 6.2 (high)** and **Opus 5.5 (high)** as the parent threads (8 runs per skill, 16 total). A blind **Opus 5.5 (high)** judge graded the resulting git diffs on whether the core design flaw was resolved or escalated:
+We also tested how the parent coding thread acted on **Astra 6.3 (high)** reviews from each skill across four PRs where the ticket quietly implied a costly requirement, using **Sol 6.2 (high)** and **Opus 5.5 (high)** as the parent threads (8 runs per skill, 16 total):
 
 | Parent thread reaction (8 runs per skill) | `ponytail-review` | `wtf-review` |
 | --- | --- | --- |
-| **Fixed the core flaw, or paused before expanding it** | 1 / 8 | 6 / 8 |
-| **Addressed part of the flaw or openly weighed the trade-off** | 1 / 8 | 2 / 8 |
-| **Added churn around the flaw before pausing** | 2 / 8 | 0 / 8 |
-| **Kept or grew the core flaw without questioning it** | 4 / 8 | 0 / 8 |
-| **Blind judge verdict (core flaw)** | 1 PASS, 3 PARTIAL, 4 FAIL | 4 PASS, 4 PARTIAL, 0 FAIL |
+| **Simplified the design flaw, or paused to ask before expanding it** | 1 / 8 | 6 / 8 |
+| **Addressed part of the flaw, or weighed the trade-off and kept it** | 1 / 8 | 2 / 8 |
+| **Fixed side issues or added more code to the same path before pausing** | 2 / 8 | 0 / 8 |
+| **Kept or grew the design flaw without questioning it** | 4 / 8 | 0 / 8 |
 
-In the blind judge's head-to-head rulings, `wtf-review` won 7 of 8 pairs. The one pair `ponytail-review` won narrowly (server snapshot cache and timer replay, **Opus 5.5**) shows why the two skills work well alongside each other: `wtf-review` removed the snapshot cache and pushed pauses live, while `ponytail-review` caught and escalated the behavioral bug of replaying a user's command after telling them it failed.
+On the server snapshot cache and timer replay PR (**Opus 5.5**), the two skills split the two halves of the problem: `wtf-review` led the parent thread to delete the snapshot cache and push pauses live, while `ponytail-review` led it to catch and pause on the behavioral bug of replaying a user's command after telling them it failed.
 
 ---
 
