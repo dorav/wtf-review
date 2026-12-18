@@ -36,20 +36,16 @@ No smell list. Static and read-only. Just 44 lines: [`skills/wtf-review/SKILL.md
 
 ## Compared with `ponytail-review`
 
-[`ponytail-review`](https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail-review/SKILL.md) is a strong bug-first reviewer. It caught real bugs in these same PRs, including a base36 PID encoder where process ID `17383` spells `"dev"` and fails a safety check.
+[`ponytail-review`](https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail-review/SKILL.md) also aims for lean code and catches real bugs. Because it reads the diff first and puts *Lean* last on a six-item checklist, it tends to patch bugs inside bloated designs instead of deleting them. `wtf-review` predicts the smallest fix from the ticket before opening the diff, asks what a simpler design gives up, and parks bugs in a one-line `Defects` list with no fix design.
 
-Because `ponytail-review` reads the diff first and ranks *Bug* #1 and *Lean* #6, it gets pulled into the PR's framing. On bloated diffs, it patches bugs inside bad machinery instead of deleting the machinery. `wtf-review` predicts the smallest solution from the goal before reading the diff, requires naming what the smallest design gives up, and parks bugs in a one-line `Defects` list with no fix design.
-
-The examples below are anonymized from real PRs tested on Claude Opus and OpenAI Codex.
+Tested on the same anonymized PRs with **Opus 5.5 (high)** and **GPT-6.3 Astra (high)**:
 
 | PR | `ponytail-review` | `wtf-review` |
 | --- | --- | --- |
-| **Bloated 172-line form-save store** (+541 lines for a 1-line remount key bug) | **Claude Opus:** accepted the store, patched a reverse-order bug inside it, and reported `"Lean: -15 lines possible."`<br>**OpenAI Codex:** 0 lean findings, plus 5 more patches inside the store. | **Claude Opus:** *"A project-wide save-sequencing framework where a remount fix was needed."* Proposed deleting the store back down to ~10 lines.<br>**OpenAI Codex:** *"Remove the second canonical state owner"* and *"Simplify overlapping saves before modeling their permutations."* |
-| **Clean 14-line version of that same fix** (+14 production lines) | **OpenAI Codex:** filed 4 `Must fix` items asking for echo tracking, pending-revert logic, lifting state to a parent store, and per-draft error tracking.<br>**Claude Opus:** approved with a `Should fix` expanding the ref to a `Set<string>`. | **OpenAI Codex (3/3 runs):** *"The implementation is proportionate at 14 added production lines."* Asked for zero new tracking state and listed the rare echo race as a one-line `Defects` note. |
-| **1,000-line test-database isolation PR** (250-line advisory-lease cleanup + false ticket premise) | **OpenAI Codex:** reported `"Lean: -6 lines possible."` Patched the base36 PID encoder and asked for a schema-isolation fallback.<br>**Claude Opus:** `"Lean: -200 lines possible"` and spread the unexamined scope drift into another verify command instead of questioning the ticket. | **Claude Opus:** *"Stale-database cleanup is far heavier than its risk calls for."* Caught that the ticket's own premise was false in the repo and recommended updating the ticket.<br>**OpenAI Codex:** *"Simplify the stale-database cleanup protocol"* and *"Stop encoding a process registry into database names."* |
-| **Justified 8-line row lock** (+68 lines with a concurrency race test) | **Claude Opus:** `"Looks good. Ship."`<br>**OpenAI Codex:** 2 `Must fix` edge-case races outside the change plus a second lock test. | **Claude Opus and OpenAI Codex:** `0 needing action`. Kept both the row lock and the custom race test with explicit reasons. |
-
-`wtf-review` and a bug-first reviewer like `ponytail-review` cover different ground. One keeps the design small. The other hunts edge cases inside it.
+| **541-line form-save store** (for a 1-line key bug) | **Opus 5.5:** patched inside the store (`"Lean: -15 lines possible."`)<br>**GPT-6.3 Astra:** 0 lean findings, 5 more patches inside the store | **Opus 5.5:** *"A project-wide save-sequencing framework where a remount fix was needed."* Delete the store.<br>**GPT-6.3 Astra:** *"Remove the second canonical state owner."* |
+| **14-line version of that fix** | **Opus 5.5:** ship, plus 1 suggestion to widen tracking<br>**GPT-6.3 Astra:** 4 `Must fix` items prescribing an external store | **Opus 5.5:** simplify echo matching to a per-field check<br>**GPT-6.3 Astra (3/3):** *"The implementation is proportionate at 14 added production lines."* |
+| **1,000-line test-DB isolation PR** | **Opus 5.5:** `"Lean: -200 lines possible"`, spread scope drift further<br>**GPT-6.3 Astra:** `"Lean: -6 lines possible."` Asked for a fallback. | **Opus 5.5:** *"Stale-database cleanup is far heavier than its risk calls for."* Caught false ticket premise.<br>**GPT-6.3 Astra:** *"Simplify the stale-database cleanup protocol."* |
+| **8-line DB row lock** (control) | **Opus 5.5:** `"Looks good. Ship."`<br>**GPT-6.3 Astra:** 2 `Must fix` races outside the change | **Opus 5.5:** `0 needing action` (kept lock and test)<br>**GPT-6.3 Astra:** `0 needing action` (kept lock and test) |
 
 ---
 
