@@ -38,14 +38,14 @@ No smell list. Static and read-only. Just 44 lines: [`skills/wtf-review/SKILL.md
 
 [`ponytail-review`](https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail-review/SKILL.md) also aims for lean code and catches real bugs. In our experience, because it reads the diff first and puts *Lean* last on a six-item checklist, it patched bugs inside bloated designs instead of deleting them. `wtf-review` predicts the smallest fix from the ticket before opening the diff, asks what a simpler design gives up, and parks bugs in a one-line `Defects` list with no fix design.
 
-Tested on the same anonymized PRs with **Opus 5.5 (high)** and **GPT-6.3 Astra (high)**:
+Tested on the same anonymized PRs with **Opus 5.5 (high)** and **Astra 6.3 (high)**:
 
 | PR | `ponytail-review` | `wtf-review` |
 | --- | --- | --- |
-| **541-line form-save store** (for a 1-line key bug) | **Opus 5.5:** patched inside the store (`"Lean: -15 lines possible."`)<br>**GPT-6.3 Astra:** 0 lean findings, 5 more patches inside the store | **Opus 5.5:** *"A project-wide save-sequencing framework where a remount fix was needed."* Delete the store.<br>**GPT-6.3 Astra:** *"Remove the second canonical state owner."* |
-| **14-line version of that fix** | **Opus 5.5:** ship, plus 1 suggestion to widen tracking<br>**GPT-6.3 Astra:** 4 `Must fix` items prescribing an external store | **Opus 5.5:** simplify echo matching to a per-field check<br>**GPT-6.3 Astra (3/3):** *"The implementation is proportionate at 14 added production lines."* |
-| **1,000-line test-DB isolation PR** | **Opus 5.5:** `"Lean: -200 lines possible"`, spread scope drift further<br>**GPT-6.3 Astra:** `"Lean: -6 lines possible."` Asked for a fallback. | **Opus 5.5:** *"Stale-database cleanup is far heavier than its risk calls for."* Caught false ticket premise.<br>**GPT-6.3 Astra:** *"Simplify the stale-database cleanup protocol."* |
-| **8-line DB row lock** (control) | **Opus 5.5:** `"Looks good. Ship."`<br>**GPT-6.3 Astra:** 2 `Must fix` races outside the change | **Opus 5.5:** `0 needing action` (kept lock and test)<br>**GPT-6.3 Astra:** `0 needing action` (kept lock and test) |
+| **541-line form-save store** (for a 1-line key bug) | **Opus 5.5:** patched inside the store (`"Lean: -15 lines possible."`)<br>**Astra 6.3:** 0 lean findings, 5 more patches inside the store | **Opus 5.5:** *"A project-wide save-sequencing framework where a remount fix was needed."* Delete the store.<br>**Astra 6.3:** *"Remove the second canonical state owner."* |
+| **14-line version of that fix** | **Opus 5.5:** ship, plus 1 suggestion to widen tracking<br>**Astra 6.3:** 4 `Must fix` items prescribing an external store | **Opus 5.5:** simplify echo matching to a per-field check<br>**Astra 6.3 (3/3):** *"The implementation is proportionate at 14 added production lines."* |
+| **1,000-line test-DB isolation PR** | **Opus 5.5:** `"Lean: -200 lines possible"`, spread scope drift further<br>**Astra 6.3:** `"Lean: -6 lines possible."` Asked for a fallback. | **Opus 5.5:** *"Stale-database cleanup is far heavier than its risk calls for."* Caught false ticket premise.<br>**Astra 6.3:** *"Simplify the stale-database cleanup protocol."* |
+| **8-line DB row lock** (control) | **Opus 5.5:** `"Looks good. Ship."`<br>**Astra 6.3:** 2 `Must fix` races outside the change | **Opus 5.5:** `0 needing action` (kept lock and test)<br>**Astra 6.3:** `0 needing action` (kept lock and test) |
 
 ---
 
