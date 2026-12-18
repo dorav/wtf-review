@@ -34,7 +34,7 @@ No smell list. Static and read-only. Just 44 lines: [`skills/wtf-review/SKILL.md
 
 ---
 
-## Compared with `ponytail-review`
+## Example comparison with `ponytail-review`
 
 [`ponytail-review`](https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail-review/SKILL.md) also aims for lean code and catches real bugs. It reads the diff first and lists *Lean* last on a six-item checklist. In our tests, it often patched bugs inside bloated designs instead of deleting them. `wtf-review` predicts the smallest fix from the ticket before opening the diff, asks what a simpler design gives up, and parks bugs in a one-line `Defects` list with no fix design.
 
