@@ -28,8 +28,8 @@ No smell list. Static and read-only. Just 44 lines: [`skills/wtf-review/SKILL.md
 
 | What the PR did | What checklist reviews said | What `wtf-review` said |
 | --- | --- | --- |
-| Rendered structured data to Markdown, then wrote a regex parser to read it back into structs | *"Reuse the shared schema type in the parser and validate extra list items."* | *"You already had structured data. Why render it to Markdown just to regex-parse it back?"* |
-| Threaded a `production: boolean` flag through config, server boot, and 18 test files to weaken a security check for a QA browser | *"Validate `production` at runtime so it can't be omitted, and rename the flag."* | *"Why does a QA browser workaround set the server's security model? Fix the QA browser flag and delete the branch and second router."* |
+| Stored a document as editable Markdown, then regex-parsed it back into structured UI cards | Reuse the shared schema type inside the parser and check extra list items | Treated an editable Markdown document like a structured database record. Render the Markdown directly or store it structured. |
+| Threaded a `production: boolean` flag through config, server boot, and 18 test files to weaken a security check for a QA browser | Validate `production` at runtime so it cannot be omitted, and rename the flag | The extra guard works around a GET with a side effect and a QA browser quirk. Fix the cause and delete the flag and second router. |
 | Turned a bounded retry fix into a closure-based server action queue replaying user commands on a timer | Flagged 16 local smells and typing issues across 19 files | Pointed at the single stored closure driving most of the diff and suggested a command-free restore |
 
 ---
