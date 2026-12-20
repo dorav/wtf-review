@@ -32,11 +32,15 @@ Start a fresh session so the agent hasn't seen the implementation. Give it the P
 
 Run it before your usual code review. The skill is 45 lines long. It flags obvious bugs as it reads, but never edits files or runs tests.
 
-`Action` means you can simplify the code and still meet the requirement. `Keep` explains what you'd lose.
+## How to read the review
 
-If you see `Reconsider`, ask whoever owns the requirement before changing the code. Put the answer in the PR so the next reviewer knows why the queue stayed or went.
+The agent labels each design decision it calls out. Take the retry queue above. Which label it gets depends on what the ticket promises.
 
-Then review the remaining code for bugs, security issues and test coverage.
+- `Action` means there's a simpler fix. If the ticket says users retry manually, drop the queue and keep the draft in the editor.
+- `Reconsider` means the ticket leaves a choice open. "Don't lose my draft" says nothing about retries. Ask whoever owns the requirement whether the app should save on its own after telling the user it failed. Record the answer in the PR.
+- `Keep` means the simpler fix would break a promise. If offline edits must sync when the connection returns, a draft that waits for another click on Save won't do.
+
+Once you've settled the design, review the remaining code for bugs, security issues and test coverage.
 
 ## What reviewers caught on real PRs
 
