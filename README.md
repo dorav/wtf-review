@@ -44,7 +44,7 @@ Once you've settled the design, review the remaining code for bugs, security iss
 
 ## What reviewers caught on real PRs
 
-| What the PR did | Checklist reviews | `wtf-review` |
+| What the PR did | Other reviewers | `wtf-review` |
 | --- | --- | --- |
 | Let users edit Markdown, then parsed it back into UI cards with a regex | Reuse the shared schema type and check for extra list items. | Why parse the document back into cards? Render the Markdown directly, or store the cards as structured data. |
 | Passed a `production` flag through server config, startup code and 18 test files to relax a security check for a QA browser | Rename the flag and check at runtime that callers supplied it. | The QA browser triggered a GET request with a side effect. Fix the GET and delete the flag and the second router. |
@@ -63,8 +63,6 @@ We compared `wtf-review` and `ponytail-review` on 36 public PRs across 24 projec
 In the first run, a short prompt asking for simpler code did just as well as v11 on the obvious cuts. Both scored 14/14.
 
 Questions like "Should we retry that save?" were harder. The short prompt earned full credit on 2 of 16 attempts. v11 got 8 of 16.
-
-[How we scored the reviews and what the coding agents changed](BENCHMARKS.md)
 
 ---
 
