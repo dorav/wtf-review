@@ -34,11 +34,11 @@ Run it before your usual code review. The skill is 45 lines long. It flags obvio
 
 ## How to read the review
 
-The agent labels each design decision it calls out. Take the retry queue above. Which label it gets depends on what the ticket promises.
+The skill uses three labels in its review.
 
-- `Action` means there's a simpler fix. If the ticket says users retry manually, drop the queue and keep the draft in the editor.
+- `Action` means you can fix the problem without changing the requirement. A small edit may be enough.
 - `Reconsider` means the ticket leaves a choice open. "Don't lose my draft" says nothing about retries. Ask whoever owns the requirement whether the app should save on its own after telling the user it failed. Record the answer in the PR.
-- `Keep` means the simpler fix would break a promise. If offline edits must sync when the connection returns, a draft that waits for another click on Save won't do.
+- `Keep` means the simpler fix would drop something the ticket requires.
 
 Once you've settled the design, review the remaining code for bugs, security issues and test coverage.
 
