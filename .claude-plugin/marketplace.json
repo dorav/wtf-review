@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "wtf-review",
-      "description": "A 42-line design and premise review skill. Predicts blind before reading the diff and questions whether the code should exist in this shape.",
+      "description": "A read-only design review that predicts the smallest fix from the goal and questions whether the extra machinery earns its cost.",
       "source": "./",
       "category": "productivity"
     }

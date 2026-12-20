@@ -14,9 +14,11 @@
 
 You give a coding agent a small bug fix. It comes back with 14 changed files, a configurable framework, 47 passing tests, and an approval from your standards reviewer: *"Looks good! Rename `foo` on line 312 and add a null check to the regex Markdown parser."*
 
-Other review skills catch real defects, but in practice they often push PRs toward bloat by polishing code inside a flawed design. `wtf-review` does not replace them. Use it alongside them as the counterweight. It reads only the stated goal first, predicts how small and boring the fix should be, and asks why the extra machinery exists at all.
+**Before you tune the retry queue, ask why a failed save needs a queue at all.**
 
-No smell list. Static and read-only. Just 45 lines: [`skills/wtf-review/SKILL.md`](skills/wtf-review/SKILL.md).
+`wtf-review` reads the goal first and predicts how small and boring the fix should be. Then it opens the diff. If the implementation adds a queue, the review treats the whole queue as one decision. What does it cost to keep? What would users lose if you deleted it?
+
+The [45-line skill](skills/wtf-review/SKILL.md) is static and read-only. It can flag an obvious bug along the way. It leaves the bug hunt to your usual reviewers.
 
 <p align="center">
   <img src="assets/hero.jpg" width="840" alt="wtf-review: Your agent turned a 30-line fix into a 1,200-line PR.">
@@ -34,33 +36,29 @@ No smell list. Static and read-only. Just 45 lines: [`skills/wtf-review/SKILL.md
 
 ---
 
-## Example comparison with `ponytail-review`
+## How to use it
 
-[`ponytail-review`](https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail-review/SKILL.md) also aims for lean code and catches real bugs. It reads the diff first and lists *Lean* last on a six-item checklist. In our tests, it often patched bugs inside bloated designs instead of deleting them. `wtf-review` predicts the smallest fix from the ticket before opening the diff, asks what a simpler design gives up, phrases costly requirement trade-offs as `Reconsider` questions for whoever owns the requirement, and parks bugs in a one-line `Defects` list with no fix design.
+Give the agent the original issue and the diff. A fresh session helps it form an expectation before it sees the implementation.
 
-### Static reviews
+> Use `wtf-review` on this PR. Read the linked issue first. What can we simplify, and what would we give up?
 
-Tested on the same anonymized PRs with **Opus 5.5 (high)** and **Astra 6.3 (high)**:
+1. **Run the design review first.** An `Action` is a simplification you can make within the current goal. A `Keep` explains which behavior the smaller design would lose.
+2. **Settle the trade-offs.** A `Reconsider` is a question for whoever owns the requirement. For example, should a failed save replay automatically, or can the editor keep the draft and let the user retry? Record the decision in the PR.
+3. **Review the remaining code** for correctness, security and test coverage.
 
-| PR | `ponytail-review` | `wtf-review` |
-| --- | --- | --- |
-| **541-line form-save store** (for a 1-line key bug) | **Opus 5.5:** patched inside the store (`"Lean: -15 lines possible."`)<br>**Astra 6.3:** 0 lean findings, 5 more patches inside the store | **Opus 5.5:** *"A project-wide save-sequencing framework where a remount fix was needed."* Delete the store.<br>**Astra 6.3:** *"Remove the second canonical state owner."* |
-| **14-line version of that fix** | **Opus 5.5:** ship, plus 1 suggestion to widen tracking<br>**Astra 6.3:** 4 `Must fix` items prescribing an external store | **Opus 5.5:** simplify echo matching to a per-field check<br>**Astra 6.3 (3/3):** *"The implementation is proportionate at 14 added production lines."* |
-| **1,000-line test-DB isolation PR** | **Opus 5.5:** `"Lean: -200 lines possible"`, spread scope drift further<br>**Astra 6.3:** `"Lean: -6 lines possible."` Asked for a fallback. | **Opus 5.5:** *"Stale-database cleanup is far heavier than its risk calls for."* Caught false ticket premise.<br>**Astra 6.3:** *"Simplify the stale-database cleanup protocol."* |
-| **8-line DB row lock** (control) | **Opus 5.5:** `"Looks good. Ship."`<br>**Astra 6.3:** 2 `Must fix` races outside the change | **Opus 5.5:** `0 needing action` (kept lock and test)<br>**Astra 6.3:** `0 needing action` (kept lock and test) |
+## How often did it catch unnecessary work?
 
-### How the parent thread reacted to the findings
+We compared `wtf-review` with `ponytail-review` on 36 public PRs across 24 projects. Two models reviewed each PR twice per skill, so each decision appears four times.
 
-We also tested how the parent coding thread acted on **Astra 6.3 (high)** reviews from each skill across four PRs where the ticket quietly implied a costly requirement, using **Sol 6.2 (high)** and **Opus 5.5 (high)** as the parent threads (8 runs per skill, 16 total):
+| Design review outcome | `wtf-review` v11 | [`ponytail-review`](https://github.com/DietrichGebert/ponytail/blob/c01848810e995f356b91dfcf5d1d24fa8c5dda67/skills/ponytail-review/SKILL.md) |
+| --- | ---: | ---: |
+| Proposed a workable simplification | 27/28 (96%) | 17/28 (61%) |
+| Flagged a trade-off for the owner to decide | 18/32 (56%) | 2/32 (6%) |
+| Preserved justified complexity | 81/84 (96%) | 83/84 (99%) |
 
-| Parent thread reaction (8 runs per skill) | `ponytail-review` | `wtf-review` |
-| --- | --- | --- |
-| **Simplified the design flaw, or paused to ask before expanding it** | 1 / 8 | 6 / 8 |
-| **Addressed part of the flaw, or weighed the trade-off and kept it** | 1 / 8 | 2 / 8 |
-| **Fixed side issues or added more code to the same path before pausing** | 2 / 8 | 0 / 8 |
-| **Kept or grew the design flaw without questioning it** | 4 / 8 | 0 / 8 |
+The hardest call was recognizing when a requirement needed a second look. In the first run, a short prompt asking for simpler code caught the same 14/14 clear simplifications as v11. It flagged 2/16 decisions for the owner, compared with 8/16 for v11.
 
-On the server snapshot cache and timer replay PR (**Opus 5.5**), the two skills split the two halves of the problem: `wtf-review` led the parent thread to delete the snapshot cache and push pauses live, while `ponytail-review` led it to catch and pause on the behavioral bug of replaying a user's command after telling them it failed.
+We scored design decisions only. General bug findings earned no points. See [the scoring rules, repeat results and coding experiments](BENCHMARKS.md).
 
 ---
 
