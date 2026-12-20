@@ -7,18 +7,16 @@
 <h1 align="center">wtf-review</h1>
 
 <p align="center">
-  <em>Your agent turned a 30-line fix into a 1,200-line PR. The tests pass. The linter is green. You open the diff and say: <strong>WTF is this?</strong></em>
+  <em>Your agent turned a 30-line fix into a 1,200-line PR. The tests pass. The linter is green. You open the diff. <strong>WTF is this?</strong></em>
 </p>
 
 ---
 
-You give a coding agent a small bug fix. It comes back with 14 changed files, a configurable framework, 47 passing tests, and an approval from your standards reviewer: *"Looks good! Rename `foo` on line 312 and add a null check to the regex Markdown parser."*
+Say the ticket is "Don't lose my draft when a save fails." Your agent builds a retry queue. The code reviewer wants to know how many times it should retry.
 
-**Before you tune the retry queue, ask why a failed save needs a queue at all.**
+I'd ask a different question. We just told the user the save failed. Should we keep trying behind their back?
 
-`wtf-review` reads the goal first and predicts how small and boring the fix should be. Then it opens the diff. If the implementation adds a queue, the review treats the whole queue as one decision. What does it cost to keep? What would users lose if you deleted it?
-
-The [45-line skill](skills/wtf-review/SKILL.md) is static and read-only. It can flag an obvious bug along the way. It leaves the bug hunt to your usual reviewers.
+[`wtf-review`](skills/wtf-review/SKILL.md) reads the ticket and sketches the smallest fix it expects before opening the diff. In this case, the editor could just keep the draft. That saves us a queue and costs the user another click on Save.
 
 <p align="center">
   <img src="assets/hero.jpg" width="840" alt="wtf-review: Your agent turned a 30-line fix into a 1,200-line PR.">
@@ -26,29 +24,31 @@ The [45-line skill](skills/wtf-review/SKILL.md) is static and read-only. It can 
 
 ---
 
-## In practice
-
-| What the PR did | What checklist reviews said | What `wtf-review` said |
-| --- | --- | --- |
-| Stored a document as editable Markdown, then regex-parsed it back into structured UI cards | Reuse the shared schema type inside the parser and check extra list items | Treated an editable Markdown document like a structured database record. Render the Markdown directly or store it structured. |
-| Threaded a `production: boolean` flag through config, server boot, and 18 test files to weaken a security check for a QA browser | Validate `production` at runtime so it cannot be omitted, and rename the flag | The extra guard works around a GET with a side effect and a QA browser quirk. Fix the cause and delete the flag and second router. |
-| Turned a bounded retry fix into a closure-based server action queue replaying user commands on a timer | Flagged 16 local smells and typing issues across 19 files | Pointed at the single stored closure driving most of the diff and suggested a command-free restore |
-
----
-
 ## How to use it
 
-Give the agent the original issue and the diff. A fresh session helps it form an expectation before it sees the implementation.
+Start a fresh session so the agent hasn't seen the implementation. Give it the PR and the original issue.
 
 > Use `wtf-review` on this PR. Read the linked issue first. What can we simplify, and what would we give up?
 
-1. **Run the design review first.** An `Action` is a simplification you can make within the current goal. A `Keep` explains which behavior the smaller design would lose.
-2. **Settle the trade-offs.** A `Reconsider` is a question for whoever owns the requirement. For example, should a failed save replay automatically, or can the editor keep the draft and let the user retry? Record the decision in the PR.
-3. **Review the remaining code** for correctness, security and test coverage.
+Run it before your usual code review. The skill is 45 lines long. It flags obvious bugs as it reads, but never edits files or runs tests.
+
+`Action` means you can simplify the code and still meet the requirement. `Keep` explains what you'd lose.
+
+If you see `Reconsider`, ask whoever owns the requirement before changing the code. Put the answer in the PR so the next reviewer knows why the queue stayed or went.
+
+Then review the remaining code for bugs, security issues and test coverage.
+
+## What reviewers caught on real PRs
+
+| What the PR did | Checklist reviews | `wtf-review` |
+| --- | --- | --- |
+| Let users edit Markdown, then parsed it back into UI cards with a regex | Reuse the shared schema type and check for extra list items. | Why parse the document back into cards? Render the Markdown directly, or store the cards as structured data. |
+| Passed a `production` flag through server config, startup code and 18 test files to relax a security check for a QA browser | Rename the flag and check at runtime that callers supplied it. | The QA browser triggered a GET request with a side effect. Fix the GET and delete the flag and the second router. |
+| Queued user commands for replay on a timer to handle retries | Flagged 16 issues with types and code structure across 19 files. | One stored closure accounted for most of the diff. Restore the state without replaying the command. |
 
 ## How often did it catch unnecessary work?
 
-We compared `wtf-review` with `ponytail-review` on 36 public PRs across 24 projects. Two models reviewed each PR twice per skill, so each decision appears four times.
+We compared `wtf-review` and `ponytail-review` on 36 public PRs across 24 projects. Two models reviewed each PR twice per skill, so the 28 attempts in the first row cover seven decisions. We scored design decisions only. Bugs didn't count.
 
 | Design review outcome | `wtf-review` v11 | [`ponytail-review`](https://github.com/DietrichGebert/ponytail/blob/c01848810e995f356b91dfcf5d1d24fa8c5dda67/skills/ponytail-review/SKILL.md) |
 | --- | ---: | ---: |
@@ -56,9 +56,11 @@ We compared `wtf-review` with `ponytail-review` on 36 public PRs across 24 proje
 | Flagged a trade-off for the owner to decide | 18/32 (56%) | 2/32 (6%) |
 | Preserved justified complexity | 81/84 (96%) | 83/84 (99%) |
 
-The hardest call was recognizing when a requirement needed a second look. In the first run, a short prompt asking for simpler code caught the same 14/14 clear simplifications as v11. It flagged 2/16 decisions for the owner, compared with 8/16 for v11.
+In the first run, a short prompt asking for simpler code did just as well as v11 on the obvious cuts. Both scored 14/14.
 
-We scored design decisions only. General bug findings earned no points. See [the scoring rules, repeat results and coding experiments](BENCHMARKS.md).
+Questions like "Should we retry that save?" were harder. The short prompt earned full credit on 2 of 16 attempts. v11 got 8 of 16.
+
+[How we scored the reviews and what the coding agents changed](BENCHMARKS.md)
 
 ---
 
